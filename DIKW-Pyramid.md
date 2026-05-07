@@ -1,11 +1,11 @@
 From the spec:
-### Provide a scenario in which your system can operate. Consider what layers
+Provide a scenario in which your system can operate. Consider what layers
 
-# Probably do a diagram of the DIKW pyramid here.
-
-
+# Diagram of DIKW pyramid
 
 
+
+# Sections
 ### Data
 ### Information
 ### Knowledge

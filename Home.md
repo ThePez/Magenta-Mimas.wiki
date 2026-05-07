@@ -1,7 +1,11 @@
-Welcome to the Magenta - Mimas Wiki!
-For the Queensland Maritime Museum: Interactive Historical Storytelling Experience
-
 # Project Description
+Welcome to the Magenta - Mimas Wiki! (Queensland Maritime Museum: Interactive Historical Storytelling Experience)
+
+The Queensland Maritime Museum currently exhibits the stories of four sailors traditionally (i.e. a display of belongings, informational boards, etc.) This has great educational value, but is missing in interactive appeal to teenagers and younger audiences. Hence, the Museum has proposed a project, repurposing a ship's helm as a control, to produce an interactive exhibit with videographic contents. The helm can be used to "control" a ship, allowing for visitors to sail towards these stories and other informational content. 
+
+To this end, the proposed solution outlines the use of mobile nodes connected to the helm, recording motion data and wirelessly sending it to a base node. This base node is connected to a Mini-PC, which stores the interactive exhibit (modelled using a Unity project). The data from the mobile nodes will implement data filtering and smoothing to ensure a positive experience for all visitors; and usage data will be logged to a web dashboard so that Museum staff can easily view usage information and allocate resources appropriately.
+
+#- Add some extra rubbish here...
 
 # Team Members and Roles
 ### Jack Cairns — Networking and PC Communication

@@ -8,7 +8,7 @@ Technically, the installation uses two mobile nodes (Seeed Studio XIAO nRF52840 
 A possible extension to further deepen visitor immersion is the addition of dynamic audio-visual feedback driven by helm input. For example, aggressive or rapid turns could trigger creaking sound effects and intensified wave animations on screen, while gentle steering produces calmer seas and ambient ocean sounds. This would create a more reactive and physically engaging experience, reinforcing the sensation of actually sailing a ship.
 
 ### Equipment Used
-* 3x Seeeduino Xiao BLE (nRF52840) Sense - 2x for Mobile, 1x for Base
+* 3x Seeed Studio Xiao BLE (nRF52840) Sense - 2x for Mobile, 1x for Base
 * 2x Hall Effect Sensors (AH1815)
 * 1x N42 Neodymium Magnet (5mmx1.5mm)
 * 2x 2-pin JST-PH jumper for 2x 1100mAh Li-Po battery (For mobile nodes)

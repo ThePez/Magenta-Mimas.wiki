@@ -26,3 +26,11 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 
 # Project Management - Timeline
 <img alt="Gantt Chart_page-0001" src="https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005" />
+
+# DIKW Pyramid Abstraction
+## Data
+## Information
+## Knowledge
+## Wisdom
+
+# Deliverables and Key Performance Indicator

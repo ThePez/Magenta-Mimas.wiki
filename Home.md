@@ -38,3 +38,8 @@ All this information will then be relayed to either the Unity interface or the w
 All this knowledge will be provided to the Museum staff through the easily accessibly web dashboard. This will allow them to determine usage patterns such as how users engage with their platforms and for how long. Knowing which stories visitors engage with most, how long sessions last, and peak usage times, Museums staff can use this knowledge to make more informed resourcing or curatorial decisions about the exhibit increasing user retention and adapting the exhibit to engage with a wider audience, as requested. 
 
 # Deliverables and Key Performance Indicator
+1. 
+2.
+3.
+4.
+5.

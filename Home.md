@@ -28,18 +28,13 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 <img alt="Gantt Chart_page-0001" src="https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005" />
 
 # DIKW Pyramid Abstraction
-## Data
-The system will be collecting several pieces of data. Firstly, from the accelerometers placed on the helm itself, the direction and acceleration of the helm when the user turns it. Additionally, as a "sanity check" hall-effect sensors are used to count the number of helm turns per user session. The node battery percentages will also be collected to monitor the system health, as well as the connection status between the mobile nodes and the base node. This also includes whether the web dashboard is currently connected or not.
-## Information
-The incoming data will be proceeded and taken through a Kalman filter. This is done to ensure the validity of the data, and to provide a smooth output. The rotations per minute obtained by the accelerators will be compared to the counts taken from the hall-effect sensors, and if the two are in terrible mismatch then the incoming data will be considered as invalid and disregarded. Using the Kalman filter to smooth out only the valid inputs, the current system state can be determined, e.g. ”the wheel is currently at $45^\circ$ and rotating clockwise at $12^\circ$ per second". The node battery percentages and connection status data are also processed to ensure the system remains in normal operation.
-## Knowledge
-All this information will then be relayed to either the Unity interface or the web dashboard. To the Unity interface the helm movement will be used to "steer" the virtual ship to explore the virtual environment and perform actions such as selecting educational videos, and potentially varying the virtual ship's speed. To the web dashboard, all the analytics will go. This will mostly be used to monitor system health, such as battery health, and to prevent any critical system failures. 
-## Wisdom
-All this knowledge will be provided to the Museum staff through the easily accessibly web dashboard. This will allow them to determine usage patterns such as how users engage with their platforms and for how long. Knowing which stories visitors engage with most, how long sessions last, and peak usage times, Museums staff can use this knowledge to make more informed resourcing or curatorial decisions about the exhibit increasing user retention and adapting the exhibit to engage with a wider audience, as requested. 
+<img alt="DIKW drawio" src="https://github.com/user-attachments/assets/5c8014a2-c4f4-49ed-b9bf-314abd671500" />
+
 
 # Deliverables and Key Performance Indicator
 1. 
 2.
+
 3.
 4.
 5.

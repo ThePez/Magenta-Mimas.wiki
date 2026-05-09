@@ -32,9 +32,8 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 
 
 # Deliverables and Key Performance Indicator
-1. 
-2.
-
-3.
-4.
+1. The mobile nodes with a full charge should be able to remain powered with use for at least 10 hours (or 100mA average current), or more than a full business day.
+2. A month after installation in the Museum, 30 distinct users should interact with the experience, per day.
+3. The overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD, exluding GST.
+4. I think these are pretty shit but we should keep adding two more at the very least (maybe we can make themmore specific as well)
 5.

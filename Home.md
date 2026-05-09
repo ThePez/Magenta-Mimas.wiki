@@ -28,7 +28,8 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 <img alt="Gantt Chart_page-0001" src="https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005" />
 
 # DIKW Pyramid Abstraction
-## The system will be collecting several pieces of data. Firstly, from the accelerometers placed on the helm itself, the direction and acceleration of the helm when the user turns it. Additionally, as a "sanity check" hall-effect sensors are used to count the number of helm turns per user session. The node battery percentages will also be collected to monitor the system health, as well as the connection status between the mobile nodes and the base node. This also includes whether the web dashboard is currently connected or not.
+## Data
+The system will be collecting several pieces of data. Firstly, from the accelerometers placed on the helm itself, the direction and acceleration of the helm when the user turns it. Additionally, as a "sanity check" hall-effect sensors are used to count the number of helm turns per user session. The node battery percentages will also be collected to monitor the system health, as well as the connection status between the mobile nodes and the base node. This also includes whether the web dashboard is currently connected or not.
 ## Information
 ## Knowledge
 ## Wisdom

@@ -31,6 +31,7 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 ## Data
 The system will be collecting several pieces of data. Firstly, from the accelerometers placed on the helm itself, the direction and acceleration of the helm when the user turns it. Additionally, as a "sanity check" hall-effect sensors are used to count the number of helm turns per user session. The node battery percentages will also be collected to monitor the system health, as well as the connection status between the mobile nodes and the base node. This also includes whether the web dashboard is currently connected or not.
 ## Information
+The incoming data will be proceeded and taken through a Kalman filter. This is done to ensure the validity of the data, and to provide a smooth output. The rotations per minute obtained by the accelerators will be compared to the counts taken from the hall-effect sensors, and if the two are in terrible mismatch then the incoming data will be considered as invalid and disregarded. Using the Kalman filter to smooth out only the valid inputs, the current system state can be determined, e.g. ”the wheel is currently at $45^\circ$ and rotating clockwise at $12^\circ$ per second". The node battery percentages and connection status data are also processed to ensure the system remains in normal operation.
 ## Knowledge
 ## Wisdom
 

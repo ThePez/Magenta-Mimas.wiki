@@ -32,8 +32,9 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 
 
 # Deliverables and Key Performance Indicator
-1. The mobile nodes with a full charge should be able to remain powered with use for at least 10 hours (or 100mA average current), or more than a full business day.
-2. A month after installation in the Museum, 30 distinct users should interact with the experience, per day.
-3. The overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD, exluding GST.
-4. I think these are pretty shit but we should keep adding two more at the very least (maybe we can make themmore specific as well)
-5.
+1. Per the power management plan, mobile nodes with a fully charged battery should be able to remain powered with use for at least 10 hours (or 100mA average current), or more than a full business day.
+2. As per the Museum's request to help increase public engagement with the exhibit, a month after installation in the Museum, 30 distinct users should interact with the experience, per business day.
+3. In order to keep the costs of building and maintaining the system, the overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD (exluding GST).
+4. In order to provide a seamless user experience, the Unity Interface should be updated every 2 seconds.
+5. Similarly, to provide accurate analytics to the Museum staff, the web dashboard should be updated every 5 seconds. 
+6. The accelerometers and hall-effect sensors should be in agreement about the helm's rotations per minute 90% of the time.

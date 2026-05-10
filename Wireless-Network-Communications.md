@@ -46,7 +46,7 @@ Two JSON packet formats are used:
 {
   "timestamp": 12345,
   "node_id": 1,
-  "battery_mv": 3800
+  "battery_chg": 67
 }
 ```
 

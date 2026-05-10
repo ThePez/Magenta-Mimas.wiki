@@ -17,7 +17,6 @@ Each peripheral node transmits a fixed-length NUS notification packet upon wakin
 | Node ID | 1 byte | Identifies which peripheral XIAO is transmitting |
 | Timestamp | 4 bytes | Milliseconds since boot |
 | Accelerometer | TBD | Raw XYZ accelerometer readings |
-| Gyroscope | TBD | Raw XYZ gyroscope readings |
 | Hall Effect | TBD | Hall effect sensor state |
 
 The sequence of operations for each peripheral is as follows:

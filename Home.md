@@ -37,3 +37,8 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 
 # DIKW Pyramid Abstraction
 <img alt="DIKW drawio" src="https://github.com/user-attachments/assets/5c8014a2-c4f4-49ed-b9bf-314abd671500" />
+
+# System Overview - Diagrams
+
+### Block Diagram
+<img alt="Block Diagram drawio" src="https://github.com/user-attachments/assets/f0a6024f-349b-4794-a1c3-5b19bb8e8ce2" />

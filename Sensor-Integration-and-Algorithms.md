@@ -26,9 +26,7 @@ On receipt of a packet from either peripheral, the central node records its mill
 
 > We may use a signal from the base to trigger the updates from the peripherals.
 
-A Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the gyroscope angular rate as the process input and the accelerometer-derived orientation as the measurement, fusing the two to exploit the gyroscope's good short-term dynamic response and the accelerometer's freedom from long-term drift.
-
-The outputs of the Kalman filter — helm angular position (degrees) and angular velocity (degrees per second) — are included in each outbound JSON packet alongside a millisecond timestamp, providing the Unity application with the information needed to drive ship steering and on-screen animations.
+A Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the accelerometer-derived speed as the measurement, allowing for the removal of gaussian noise (both electrical and mechanical) which is experienced by the mobile nodes. The outputs of the Kalman filter — helm angular velocity (degrees per second) — are fused with the pulses recieved from the hall-effect sensors, to ensure that the rate of ticks received by the sensor align to within 10% of the calculated speed. Moreover, the hall-effect's permanent location on the helm are used to find the approximate current angle of the wheel.
 
 > State vector, process noise Q and measurement noise R matrices to be determined during firmware testing.
 

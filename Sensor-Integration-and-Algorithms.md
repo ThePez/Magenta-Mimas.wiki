@@ -26,7 +26,7 @@ On receipt of a packet from either peripheral, the central node records its mill
 
 > We may use a signal from the base to trigger the updates from the peripherals.
 
-A Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the accelerometer-derived speed as the measurement, allowing for the removal of gaussian noise (both electrical and mechanical) which is experienced by the mobile nodes. The outputs of the Kalman filter — helm angular velocity (degrees per second) — are fused with the pulses recieved from the hall-effect sensors, to ensure that the rate of ticks received by the sensor align to within 10% of the calculated speed. Moreover, the hall-effect's permanent location on the helm are used to find the approximate current angle of the wheel.
+A Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the accelerometer-derived speed as the measurement, allowing for the removal of gaussian noise (both electrical and mechanical) which is experienced by the mobile nodes. The outputs of the Kalman filter — helm angular velocity (degrees per second) — are fused with the pulses recieved from the hall-effect sensors, to ensure that the rate of ticks received by the sensor align to within 10% of the calculated speed. Moreover, the hall-effect's permanent location on the helm are used to find the approximate current angle of the helm.
 
 > State vector, process noise Q and measurement noise R matrices to be determined during firmware testing.
 
@@ -34,8 +34,10 @@ A Kalman filter is then applied to the IMU data to produce smooth, low-latency e
 
 ### Integration with Unity
 
-The central node delivers fused helm state to the museum mini-PC as a JSON packet over USB serial at 10 Hz. Each packet contains the current helm angular position, angular velocity, and a timestamp.
+The central node delivers the fused helm state to the museum mini-PC as a JSON packet over USB serial at 10 Hz. Each packet contains the current helm angular position, angular velocity, and a timestamp.
 
 A separate JSON packet format is used for battery status notifications from the peripheral nodes, allowing museum staff to monitor node battery levels through the web dashboard without interrupting the primary data stream.
+
+As previously stated, control of the Unity project is expected to be accomplished by setting the base/central node as a USB HID class device - this means that the base can act essentially as a keyboard/gamepad, mimicking arrow keys to move in the virtual environment. Moreover, it is possible to consider rotation sequences on the helm to act similarly to "cheat codes", as an optional extension - e.g. moving the wheel clockwise-anticlockwise-clockwise in rapid succession could trigger an "easter egg".
 
 > Full integration with the Unity application is pending receipt of its source code from the museum. The USB HID device emitting keyboard or gamepad input may not be possible, depending on how the code accepts user input.  In that case, the serial input may be used, if it suits the existing system more easily.

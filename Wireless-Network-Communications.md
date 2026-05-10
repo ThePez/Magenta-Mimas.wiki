@@ -16,8 +16,8 @@ Each peripheral node transmits a fixed-length NUS notification packet upon wakin
 |---|---|---|
 | Node ID | 1 byte | Identifies which peripheral XIAO is transmitting |
 | Timestamp | 4 bytes | Milliseconds since boot |
-| Accelerometer | 6 bytes | Raw XYZ accelerometer readings |
-| Hall Effect | 1 byte | Hall effect sensor state |
+| Accelerometer | 6 bytes | Raw XYZ accelerometer readings (m/s^2) |
+| Hall Effect last time | 4 byte | Timestamp of last hall-effect event |
 
 Moreover, the battery packet is defined as follows:
 | Field | Size | Description |

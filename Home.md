@@ -28,9 +28,9 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 1. Per the power management plan, mobile nodes with a fully charged battery should be able to remain powered with use for at least 10 hours (or 100mA average current), or more than a full business day.
 2. As per the Museum's request to help increase public engagement with the exhibit, a month after installation in the Museum, 30 distinct users should interact with the experience, per business day.
 3. In order to keep the costs of building and maintaining the system, the overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD (exluding GST).
-4. In order to provide a seamless user experience, the Unity Interface should be updated every 2 seconds.
-5. Similarly, to provide accurate analytics to the Museum staff, the web dashboard should be updated every 5 seconds. 
-6. The accelerometers and hall-effect sensors should be in agreement about the helm's rotations per minute 90% of the time.
+4. In order to provide a seamless user experience, the Unity Interface should be updated with user inputs at a rate of at least 2Hz by the end of the project.
+5. Similarly, to provide accurate analytics to the Museum staff, the usage statistics web dashboard data should be updated every 5 seconds, and the battery data every 10 minutes.
+6. The accelerometers and hall-effect sensors should be in agreement about the helm's rotational speed at least 90% of the time at project's end.
 
 # Project Management - Timeline
 <img alt="Gantt Chart_page-0001" src="https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005" />

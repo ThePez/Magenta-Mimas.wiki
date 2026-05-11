@@ -45,4 +45,4 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 <img alt="BD2 drawio" src="https://github.com/user-attachments/assets/cfe6cdbf-13c3-46e2-88ee-0654be993582" />
 
 ### Flow Charts
-<img alt="Mobile FC" src="https://github.com/user-attachments/assets/be2dc4e0-c5ba-43be-8f27-627b5954bada" />
+<img width="200" alt="Mobile FC" src="https://github.com/user-attachments/assets/be2dc4e0-c5ba-43be-8f27-627b5954bada" />

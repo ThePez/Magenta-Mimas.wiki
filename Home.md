@@ -47,6 +47,4 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 ### Flow Charts
 | Mobile | Base | PC |
 | -------- | -------- | -------- |
-| <img alt="Mobile FC" src="https://github.com/user-attachments/assets/be550e2f-9f03-4a22-aaf9-d73e663828c3" />
-| <img alt="Base FC" src="https://github.com/user-attachments/assets/8064c507-dfe9-45df-a8cb-38837ef43537" />
-| <img alt="PC FC" src="https://github.com/user-attachments/assets/72fc6374-28d8-49d4-95ea-567690bc9b7c" />  |
+| <img alt="Mobile FC" src="https://github.com/user-attachments/assets/be550e2f-9f03-4a22-aaf9-d73e663828c3" /> | <img alt="Base FC" src="https://github.com/user-attachments/assets/8064c507-dfe9-45df-a8cb-38837ef43537" /> | <img alt="PC FC" src="https://github.com/user-attachments/assets/72fc6374-28d8-49d4-95ea-567690bc9b7c" />  |

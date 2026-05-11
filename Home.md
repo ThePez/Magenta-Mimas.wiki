@@ -43,3 +43,6 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 ### Block Diagram
 <img alt="Block Diagram drawio" src="https://github.com/user-attachments/assets/f0a6024f-349b-4794-a1c3-5b19bb8e8ce2" />
 <img alt="BD2 drawio" src="https://github.com/user-attachments/assets/cfe6cdbf-13c3-46e2-88ee-0654be993582" />
+
+### Flow Charts
+<img alt="Mobile FC" src="https://github.com/user-attachments/assets/be2dc4e0-c5ba-43be-8f27-627b5954bada" />

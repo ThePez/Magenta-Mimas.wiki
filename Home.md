@@ -33,7 +33,7 @@ Muhammed took on the role of sensor integration and fusion, allowing for visitor
 6. The accelerometers and hall-effect sensors should be in agreement about the helm's rotational speed at least 90% of the time at project's end.
 
 # Project Management - Timeline
-<img alt="Gantt Chart_page-0001" src="https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005" />
+![Gantt Chart](https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005)
 
 # DIKW Pyramid Abstraction
 <img alt="DIKW drawio" src="https://github.com/user-attachments/assets/5c8014a2-c4f4-49ed-b9bf-314abd671500" />

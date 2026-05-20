@@ -9,7 +9,7 @@ A possible extension to further deepen visitor immersion is the addition of dyna
 
 # Equipment Used
 * 3x Seeed Studio Xiao BLE (nRF52840) Sense - 2x for Mobile, 1x for Base
-* 2x Hall Effect Sensors (AH1815)
+* 2x Miniature Glass Reed Switch (SM1002)
 * 1x N42 Neodymium Magnet (5mmx1.5mm)
 * 2x 2-pin JST-PH jumper for 2x 1100mAh Li-Po battery (For mobile nodes)
 * All other equipment provided by Queensland Maritime Museum

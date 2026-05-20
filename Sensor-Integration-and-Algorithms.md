@@ -24,9 +24,9 @@ Sensor fusion is required for two reasons. First, the two peripheral nodes opera
 
 On receipt of a packet from either peripheral, the central node records its millisecond timestamp and buffers it until a corresponding packet from the other node is available. A simple timestamp-based interpolation scheme is used to align the two streams to a common time base before fusion, mitigating the effect of non-simultaneous transmissions.
 
-> We may use a signal from the base to trigger the updates from the peripherals.
+A signal from the base to trigger the updates from the peripherals was also used.
 
-A Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the accelerometer-derived speed as the measurement, allowing for the removal of gaussian noise (both electrical and mechanical) which is experienced by the mobile nodes. The outputs of the Kalman filter — helm angular velocity (degrees per second) — are fused with the pulses recieved from the hall-effect sensors, to ensure that the rate of ticks received by the sensor align to within 10% of the calculated speed. Moreover, the hall-effect's permanent location on the helm are used to find the approximate current angle of the helm.
+An Unscented Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the accelerometer-derived speed as the measurement, allowing for the removal of gaussian noise (both electrical and mechanical) which is experienced by the mobile nodes. The outputs of the Kalman filter — helm angular velocity (degrees per second) — are fused with the pulses recieved from the hall-effect sensors, to ensure that the rate of ticks received by the sensor align to within 10% of the calculated speed. Moreover, the hall-effect's permanent location on the helm are used to find the approximate current angle of the helm.
 
 > State vector, process noise Q and measurement noise R matrices to be determined during firmware testing.
 

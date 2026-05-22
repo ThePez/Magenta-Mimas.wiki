@@ -5,18 +5,16 @@ The Queensland Maritime Museum currently exhibits the stories of four sailors tr
 
 Technically, the installation uses two mobile nodes (Seeed Studio XIAO nRF52840 Sense) mounted on the helm, each equipped with an onboard IMU, to capture rotational motion data. These nodes transmit wirelessly via BLE to a base node, which performs sensor fusion and data filtering to ensure a smooth and responsive experience for visitors. The base node communicates over a wired serial connection with a museum Mini-PC running the Unity front-end application. Usage data is also logged to a web dashboard via a GUI, allowing museum staff to monitor visitor engagement and allocate resources accordingly. The GUI additionally allows for the sampling time of the mobile nodes to be adjusted during run-time, and for all components to be time synchronised. 
 
-A possible extension to further deepen visitor immersion is the addition of dynamic audio-visual feedback driven by helm input. For example, aggressive or rapid turns could trigger creaking sound effects and intensified wave animations on screen, while gentle steering produces calmer seas and ambient ocean sounds. This would create a more reactive and physically engaging experience, reinforcing the sensation of actually sailing a ship.
+A possible extension to further deepen visitor immersion is the addition of dynamic audio-visual feedback driven by helm input. For example, aggressive or rapid turns could trigger creaking sound effects and intensified wave animations on screen, while gentle steering produces calmer seas and ambient ocean sounds. This would create a more reactive and physically engaging experience, reinforcing the sensation of actually sailing a ship. Currently the virtual ship's speed depends on the speed of the turning wheel.
 
 # Equipment Used
 * 3x Seeed Studio Xiao BLE (nRF52840) Sense - 2x for Mobile, 1x for Base
-* 2x Miniature Glass Reed Switch (SM1002) _-- deprecated (?)_
-* 1x N42 Neodymium Magnet (5mmx1.5mm) _-- deprecated (?)_
 * 2x 2-pin JST-PH jumper for 2x 1100mAh Li-Po battery (For mobile nodes)
 * Wooden wheel for testing
-* All other equipment provided by Queensland Maritime Museum
+* All other equipment provided by Queensland Maritime Museum, including the mini-PC and projector
 
 # Team Members and Roles
-_-- we need to fix this_
+_fix at end_
 ### Jack Cairns - Networking and PC Communication
 Jack is responsible for the wireless networking architecture of the installation, including the design and implementation of the BLE network connecting the two peripheral XIAO nodes to the central XIAO node. This encompasses connection management, MAC-based filtering and whitelisting, packet protocol design, synchronisation between nodes and ensuring reliable multi-connection operation under the Zephyr RTOS. Jack is also responsible for the interface between the central node and the museum's mini-PC, which will either operate as a wired serial connection using a JSON communication protocol, or as a USB HID device emitting keyboard input, depending on the requirements of the museum's existing Unity application. Integration with this application remains pending receipt of its source code.
 
@@ -32,8 +30,12 @@ _-- we can update this with things we know we can do once we're finished_
 2. As per the Museum's request to help increase public engagement with the exhibit, a month after installation in the Museum, 30 distinct users should interact with the experience, per business day.
 3. In order to keep the costs of building and maintaining the system, the overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD (exluding GST).
 4. In order to provide a seamless user experience, the Unity Interface should be updated with user inputs at a rate of at least 10Hz, or as selected by the user, by the end of the project.
-5. Similarly, to provide accurate analytics to the Museum staff, the usage statistics web dashboard data should be updated every 5 seconds, and the battery data every 10 minutes.
+5. All devices, sensors included, should be operating at the same time. That is, they are all time synchronised.
+5. To provide accurate analytics to the Museum staff, the usage statistics web dashboard data should be updated every 5 seconds, and the battery data every 10 minutes.
 6. The accelerometers and gyroscope should be in agreement about the helm's rotational speed at least 90% of the time at project's end.
+7. Increasing the helm's speed beyond a set threshold should cause the virtual ship to steer faster. 
+8. If the wheel is stationary, the virtual ship should not move.
+9. A simple GUI should be able to adjust the sensor sampling time and force a time synchronisation between the devices at the user's desire.
 
 # Project Management - Timeline
 ![Gantt Chart](https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005)
@@ -51,3 +53,7 @@ _-- we can update this with things we know we can do once we're finished_
 | Mobile | Base | PC |
 | -------- | -------- | -------- |
 | <img alt="Mobile FC" src="https://github.com/user-attachments/assets/be550e2f-9f03-4a22-aaf9-d73e663828c3" /> | <img alt="Base FC" src="https://github.com/user-attachments/assets/8064c507-dfe9-45df-a8cb-38837ef43537" /> | <img alt="PC FC" src="https://github.com/user-attachments/assets/72fc6374-28d8-49d4-95ea-567690bc9b7c" />  |
+
+### History
+* Removed reed switches and magnet (2x Miniature Glass Reed Switch (SM1002), 1x N42 Neodymium Magnet (5mmx1.5mm)).
+* Added GUI.

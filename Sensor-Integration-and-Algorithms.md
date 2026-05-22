@@ -2,7 +2,7 @@
 
 Each peripheral/mobile node is a Seeed Studio XIAO nRF52840 Sense microcontroller equipped with an onboard **LSM6DS3TR IMU**, providing **three-axis accelerometer** and **three-axis gyroscope measurements**. Due to the nature of the ship helm, both the accelerometer output and the gyroscope output are considered. Together, these two forms of sensing provide complementary information about helm motion and user input. The three-axis accelerometer captures continuous rotational dynamics (angular velocity and acceleration), whilst the three-axis gyroscope captures the direction of rotation. 
 
-The accelerometer outputs are used to derive the rotational speed of the helm through the centripetal acceleration experienced. The gyroscope outputs are used to derive the direction of rotation of the helm through the centripetal acceleration experienced. The output of both sensors is measured in SI units -- meters per second squared. 
+The accelerometer outputs are used to derive the rotational speed of the helm through the centripetal acceleration experienced. The gyroscope outputs are used to derive the direction of rotation of the helm through the centripetal acceleration experienced. The output of both sensors is measured in _SI_ units -- meters per second squared. 
 
 Additionally, the XIAO comes equipped with a built-in battery charging circuit and in-built battery voltage measurement circuit. These can be used to monitor the current state of the mobile nodes (in case one of the nodes needs charging/maintenance), and the data is sent off to the base node for processing. In this case, the measurement units are volts, as processing to find the actual charge percentage is done on the base node.
 
@@ -26,9 +26,9 @@ On receipt of a packet from either peripheral, the central node records its mill
 
 A signal from the base to trigger the updates from the peripherals was also used.
 
-An Unscented Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the accelerometer-derived speed as the measurement, allowing for the removal of gaussian noise (both electrical and mechanical) which is experienced by the mobile nodes. The outputs of the Kalman filter — helm angular velocity (degrees per second) — are fused with the pulses recieved from the hall-effect sensors, to ensure that the rate of ticks received by the sensor align to within 10% of the calculated speed. Moreover, the hall-effect's permanent location on the helm are used to find the approximate current angle of the helm.
+An Unscented Kalman filter is then applied to the IMU data to produce smooth, low-latency estimates of helm angular position and angular velocity. The filter treats the accelerometer-derived speed as the measurement, allowing for the removal of gaussian noise (both electrical and mechanical) which is experienced by the mobile nodes. The outputs of the Unscented Kalman filter -- helm angular velocity (degrees per second), and from that the helm centripetal acceleration (meters per second squared) -- are then feed to the Unity Interface as keyboard presses depending on the speed of the helm's rotation.
 
-> State vector, process noise Q and measurement noise R matrices to be determined during firmware testing.
+State vector, process noise Q and measurement noise R matrices were determined during testing.
 
 ---
 

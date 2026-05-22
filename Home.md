@@ -25,17 +25,16 @@ Eden is responsible for the hardware and full-system integration, allowing the s
 Muhammed took on the role of sensor integration and fusion, allowing for visitor interact with the installation. Specifically, accelerometers and hall-effect sensors will be used to calculate the speed of rotation and current position of the helm. Simply, two accelerometers will be used in opposing directions to find the force and hence speed of rotation, and hall-effect sensors to calculate the number of rotations undertaken by the wheel. These values are sent through the network, where Muhammed will implement a Kalman filter on the accelerometer outputs, allowing for smooth interactivity. Furthermore, the hall-effect sensors will be integrated into the algorithm as a "sanity check" to make sure that the values being output by the accelerometer align with the calculated results. All of these are then sent to the integration subsystem where Eden will display them on a web dashboard, for usage statistics.
 
 # Deliverables and Key Performance Indicator
-_-- we can update this with things we know we can do once we're finished_
 1. Per the power management plan, mobile nodes with a fully charged battery should be able to remain powered with use for at least 10 hours (or 100mA average current), or more than a full business day.
 2. As per the Museum's request to help increase public engagement with the exhibit, a month after installation in the Museum, 30 distinct users should interact with the experience, per business day.
 3. In order to keep the costs of building and maintaining the system, the overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD (exluding GST).
 4. In order to provide a seamless user experience, the Unity Interface should be updated with user inputs at a rate of at least 10Hz, or as selected by the user, by the end of the project.
 5. All devices, sensors included, should be operating at the same time. That is, they are all time synchronised.
-5. To provide accurate analytics to the Museum staff, the usage statistics web dashboard data should be updated every 5 seconds, and the battery data every 10 minutes.
-6. The accelerometers and gyroscope should be in agreement about the helm's rotational speed at least 90% of the time at project's end.
-7. Increasing the helm's speed beyond a set threshold should cause the virtual ship to steer faster. 
-8. If the wheel is stationary, the virtual ship should not move.
-9. A simple GUI should be able to adjust the sensor sampling time and force a time synchronisation between the devices at the user's desire.
+6. To provide accurate analytics to the Museum staff, the usage statistics web dashboard data should be updated every 5 seconds, and the battery data every 10 minutes.
+7. The accelerometers and gyroscope should be in agreement about the helm's rotational speed at least 90% of the time at project's end.
+8. Increasing the helm's speed beyond a set threshold should cause the virtual ship to steer faster. 
+9. If the wheel is stationary, the virtual ship should not move.
+10. A simple GUI should be able to adjust the sensor sampling time and force a time synchronisation between the devices at the user's desire.
 
 # Project Management - Timeline
 ![Gantt Chart](https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005)

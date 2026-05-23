@@ -82,6 +82,7 @@ The JSON packet format used is as follows:
     "direction": -1
 }
 ```
+## Web Dashboard
 The web dashboard will receive the current helm angular velocity in radians per second, as well as the previous measured angular velocity. The angular velocity is determined by combining the angular speed and direction from the helm. From each node the connection status, battery voltage, and battery charge percentage are displayed.
 
 ### Power Considerations

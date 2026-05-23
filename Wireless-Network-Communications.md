@@ -14,47 +14,72 @@ Each peripheral node transmits a fixed-length NUS notification packet upon wakin
 
 | Field | Size | Description |
 |---|---|---|
-| Node ID | 1 byte | Identifies which peripheral XIAO is transmitting |
-| Timestamp | 4 bytes | Milliseconds since boot |
-| Accelerometer | 6 bytes | Raw XYZ accelerometer readings (m/s^2) |
-| Hall Effect last time | 4 bytes | Timestamp of last hall-effect event |
+| Packet ID | 1 byte | Identifies what packet the XIAO is transmitting |
+| Node number | 1 byte | Identifies which sensor node data is being transmitted |
+| CRC16 | 2 bytes | A CRC16 checksum to ensure the packet data has not been corrupted |
+| BLE data | 24 bytes | A struct which is either IMU data or Battery data (both of which are given below) |
 
-Moreover, the battery packet is defined as follows:
+IMU data struct:
 | Field | Size | Description |
 |---|---|---|
-| Node ID | 1 byte | Identifies which peripheral XIAO is transmitting |
-| Timestamp | 4 bytes | Milliseconds since boot |
-| Battery voltage | 2 bytes | Raw battery voltage (mV) |
+| Timestamp | 8 bytes | Identifies when the sensor was sampled |
+| Gyroscope reading | 8 bytes | The current value sampled from the gyroscope (rad / s) |
+| Accelerometer reading | 8 bytes | The current value sampled from the accelerometer ( m / s^2) |\
 
+Battery data struct:
+| Field | Size | Description |
+|---|---|---|
+| Timestamp | 8 bytes | Identifies when the sensor was sampled |
+| Battery Voltage | 8 bytes | The current battery charge (mV) |
+| Battery Charge | 4 bytes | The current battery charge as a percentage |
+
+Note that both the IMU data struct and the battery data struct are the same size due to padding.
 
 The sequence of operations for each peripheral is as follows:
 1. Wake from sleep
-2. Initialise IMU and read accelerometer, gyroscope, and hall effect values
-3. Construct and transmit a NUS notification packet to the central
-4. Read current battery voltage — if below threshold, transmit a separate battery status NUS packet
+2. Initialise IMU and read accelerometer, and gyroscope
+3. Read current battery voltage
+4. Construct and transmit a NUS notification packet to the central
 5. Return to sleep for a configured interval
 
-The central node receives notifications from either peripheral asynchronously and processes them as they arrive. Because the two peripherals operate independently, each packet includes a timestamp so that the sensor fusion algorithm can correctly align data from both nodes in time before processing.
+The central node receives notifications from either peripheral asynchronously and processes them as they arrive. Because the two peripherals operate independently, each packet includes a timestamp so that the sensor fusion algorithm can correctly align data from both nodes in time before processing. For additional synchronisation, a pulse is sent from the central to the sensor nodes to start the sampling process.
 
 Once the central node has completed sensor fusion, results are forwarded to the museum mini-PC over USB serial as JSON packets. This provides a human-readable, easily parseable format that simplifies integration with the existing GUI application and assists museum personnel with debugging.
 
-Two JSON packet formats are used:
+The JSON packet format used is as follows:
 
-**Fused sensor data:**
-```json
-{
-  "timestamp": 12345,
-  "wheel_position": 0.0,
-  "wheel_velocity": 0.0
-}
-```
-
-**Battery status:**
-```json
-{
-  "timestamp": 12345,
-  "node_id": 1,
-  "battery_chg": 67
+```{
+    "time": 1779379640, 
+    "nodeA": {
+        "imu": {
+            "timestamp": 1779379639, 
+            "gyro_rads": -14, 
+            "accel_ms2": 8037
+        }, 
+        "bat": {
+            "timestamp": 1779379635, 
+            "bat_mv": 3997, 
+            "bat_charge": 80
+        }, 
+        "connection_status": 1, 
+        "id": 0
+    }, 
+    "nodeB": {
+        "imu": {
+            "timestamp": 1779379640, 
+            "gyro_rads": -12, 
+            "accel_ms2": -8248
+        }, 
+        "bat": {
+            "timestamp": 1779379634, 
+            "bat_mv": 4017, 
+            "bat_charge": 85
+        }, 
+        "connection_status": 1, 
+        "id": 1
+    }, 
+    "speed": 1245, 
+    "direction": -1
 }
 ```
 

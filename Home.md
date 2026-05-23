@@ -29,7 +29,7 @@ Eden took on the role of sensor integration and fusion, allowing for visitor int
 3. In order to keep the costs of building and maintaining the system, the overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD (exluding GST).
 4. In order to provide a seamless user experience, the Unity Interface should be updated with user inputs at a rate of at least 10Hz, or as selected by the user, by the end of the project.
 5. All devices, sensors included, should be operating at the same time. That is, they are all time synchronised.
-6. To provide accurate analytics to the Museum staff, the usage statistics web dashboard data should be updated every 5 seconds, and the battery data every 10 minutes.
+6. To provide accurate analytics to the Museum staff, the usage statistics web dashboard data and battery data should be updated every 5 seconds.
 7. The accelerometers and gyroscope should be in agreement about the helm's rotational speed at least 90% of the time at project's end.
 8. Increasing the helm's speed beyond a set threshold should cause the virtual ship to steer faster. 
 9. If the wheel is stationary, the virtual ship should not move.

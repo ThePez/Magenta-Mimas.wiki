@@ -82,11 +82,12 @@ The JSON packet format used is as follows:
     "direction": -1
 }
 ```
+The web dashboard will receive the current helm angular velocity in radians per second, as well as the previous measured angular velocity. The angular velocity is determined by combining the angular speed and direction from the helm. From each node the connection status, battery voltage, and battery charge percentage are displayed.
 
 ### Power Considerations
 The two peripheral XIAOs are the power-constrained nodes in this system, mounted on the ship's helm and powered by small rechargeable lithium-ion batteries. Between transmissions, each peripheral enters a low-power sleep state, waking only to read sensors and transmit a packet. The sleep interval will be tuned during development to balance responsiveness for museum visitors with battery longevity. The central node is powered via USB from the museum mini-PC and therefore remains in an active scanning and connected state continuously.
 
+Additionally, a pulse sync signal is sent from the central node to the sensor nodes to ensure the transmission is performed synchronously.
+
 ### Trade-offs & Future Tuning
 The primary trade-off in this design is between the peripheral sleep interval and the perceived responsiveness of the installation — a longer interval conserves power but may introduce noticeable lag when a visitor turns the wheel. This balance will be determined empirically during testing.
-
-Additionally, because the two peripherals transmit asynchronously, there will be occasional misalignment between their data streams at the central node. The timestamp field in each packet is intended to mitigate this, allowing the Kalman filter to interpolate or align readings appropriately. If misalignment proves significant during testing, a periodic sync signal from the central node may be explored.

@@ -12,3 +12,5 @@ The central node's USB serial interface is implemented using Zephyr's IRQ-driven
 
 ### Kernel Threads and Work Queue
 The central node firmware is structured around multiple Zephyr kernel threads (`K_THREAD_DEFINE`). A dedicated sensor fusion thread consumes incoming BLE notification data and runs the Kalman filter on a fixed interval, while a separate UART thread handles serial I/O. Thread priorities are assigned such that the BLE stack callbacks are not starved. On the peripheral nodes, connection lifecycle events such as disconnect and idle timeout are handled using Zephyr's delayable work queue (`k_work_schedule`), allowing the peripheral to restart advertising asynchronously without blocking the BLE callback context.
+
+### Zephyr USB HID (`usb/class/hid.h`)

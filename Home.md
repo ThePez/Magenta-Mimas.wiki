@@ -43,7 +43,7 @@ Eden took on the role of sensor integration and fusion, allowing for visitor int
 
 ### Block Diagram
 <img alt="Block Diagram drawio" src="https://github.com/user-attachments/assets/f0a6024f-349b-4794-a1c3-5b19bb8e8ce2" />
-<img alt="BD2 drawio" src="https://github.com/user-attachments/assets/cfe6cdbf-13c3-46e2-88ee-0654be993582" />
+<img alt="BD" src="https://github.com/user-attachments/assets/3d979648-1449-4768-9a14-3ca987e9812f" />
 
 ### Flow Charts
 | Mobile | Base | PC |

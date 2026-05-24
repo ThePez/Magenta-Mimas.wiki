@@ -37,7 +37,7 @@ Eden took on the role of sensor integration and fusion, allowing for visitor int
 ![Gantt Chart](https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005)
 
 # DIKW Pyramid Abstraction
-<img alt="DIKW" src="https://github.com/user-attachments/assets/4b4a0f8f-0bde-4e9c-a930-2f62fb1a3c02" />
+<img alt="DIKW" src="https://github.com/user-attachments/assets/bc65cdd4-b980-4751-bf0e-4392c868ab43" />
 
 # System Overview - Diagrams
 

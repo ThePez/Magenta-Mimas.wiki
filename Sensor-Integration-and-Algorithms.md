@@ -8,7 +8,7 @@ Additionally, the XIAO comes equipped with a built-in battery charging circuit a
 
 # Data Pipeline
 
-The end-to-end data flow begins at the two peripheral/mobile nodes, each of which wakes from sleep and samples the IMU at 400Hz. The hall effect sensors are connected to a pin interrupt, waking the device from sleep whenever a full rotation is detected. Alongside the battery voltage measurements (which are sampled less frequently), the peripheral node constructs a fixed-length BLE packet, and transmits it to the central node via the Nordic UART Service (NUS). 
+The end-to-end data flow begins at the two peripheral/mobile nodes, each of which wakes from sleep and samples the IMU at 400Hz. Alongside the battery voltage measurements (which are sampled less frequently), the peripheral node constructs a fixed-length BLE packet, and transmits it to the central node via the Nordic UART Service (NUS). 
 
 The full details of the wireless link, packet format, and connection management are described in the [Wireless Network Communications](https://github.com/ThePez/Magenta-Mimas/wiki/Wireless-Network-Communications) section. At the central node, incoming packets from both peripherals are received asynchronously, time-aligned using per-packet millisecond timestamps, and passed to the sensor fusion pipeline (described below). The fused usage output is then serialised as a JSON packet and forwarded to the museum mini-PC over a wired USB serial connection, where it is logged on the cloud database server via the GUI. Moreover, the fused rotational data specifically can be used to control the system using USB HID as a composite device, allowing for interaction with the Unity project.
 

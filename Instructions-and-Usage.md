@@ -1,5 +1,3 @@
-# Making Waves Exhibit: Installation and Usage Instructions  
-
 Secure the sensor nodes 180° apart from each other, and connect the base node to the mini-PC. The radius of the wheel should be updated in the base node code. To start the virtual environment run the Unity executable.  
 
 To steer the virtual ship, turn the wheel. The faster the wheel turns, the faster the ship moves.  

@@ -53,3 +53,4 @@ Eden took on the role of sensor integration and fusion, allowing for visitor int
 # History
 * Removed reed switches and magnet (2x Miniature Glass Reed Switch (SM1002), 1x N42 Neodymium Magnet (5mmx1.5mm)).
 * Added GUI.
+* Updated flow-charts to match new execution flow, and block diagrams to meet any changes in the solution.

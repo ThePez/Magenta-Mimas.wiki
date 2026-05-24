@@ -7,7 +7,7 @@ The system uses a three-node BLE network consisting of two peripheral nodes and 
 # Connection Management
 To ensure reliable and secure connections within a public museum environment, several deliberate connection management strategies have been implemented. The central node filters discovered devices by MAC address during the scan phase, ensuring it only attempts to connect to the two known peripheral XIAOs and ignores unrelated BLE devices that may be present in the museum space. Each peripheral node maintains a whitelist containing only the MAC address of the central node, meaning connection requests from any other device are rejected. This prevents unintended or unauthorised connections to the installation.
 
-To further improve long-term connection stability, all three nodes are configured with static MAC addresses. By default, the nRF52840 uses Resolvable Private Addresses (RPA), which rotate periodically and would break MAC-based filtering and whitelisting over time. Setting static addresses via `CONFIG_BT_PRIVACY=n` in Zephyr eliminates this issue, ensuring that MAC filtering and whitelisting remain effective across power cycles and long-term deployment without requiring re-pairing or reconfiguration by museum personnel.
+To further improve long-term connection stability, all three nodes are configured with static MAC addresses. By default, the nRF52840 uses Resolvable Private Addresses (RPA), which rotate periodically and would break MAC-based filtering and whitelisting over time. Setting static addresses in Zephyr eliminates this issue, ensuring that MAC filtering and whitelisting remain effective across power cycles and long-term deployment without requiring re-pairing or reconfiguration by museum personnel.
 
 # Packet / Message Protocol
 Each peripheral node transmits a fixed-length NUS notification packet upon waking from sleep. The packet contains:
@@ -36,11 +36,11 @@ Battery data struct:
 Note that both the IMU data struct and the battery data struct are the same size due to padding.
 
 The sequence of operations for each peripheral is as follows:
-1. Wake from sleep
-2. Initialise IMU and read accelerometer, and gyroscope
-3. Read current battery voltage
-4. Construct and transmit a NUS notification packet to the central
-5. Return to sleep for a configured interval
+1. Block waiting for a sync pulse from the central (semaphore)
+2. On receipt, read the latest IMU sample from the message queue (already populated continuously by the 416 Hz data-ready trigger)
+3. Construct and transmit a sensor NUS packet to the central
+4. If more than 9 seconds have elapsed since the last battery reading, also read battery voltage and transmit a battery packet
+5. Return to blocking on the semaphore
 
 The central node receives notifications from either peripheral asynchronously and processes them as they arrive. Because the two peripherals operate independently, each packet includes a timestamp so that the sensor fusion algorithm can correctly align data from both nodes in time before processing. For additional synchronisation, a pulse is sent from the central to the sensor nodes to start the sampling process.
 
@@ -86,9 +86,11 @@ The JSON packet format used is as follows:
 The web dashboard will receive the current helm angular velocity in radians per second, as well as the previous measured angular velocity. The angular velocity is determined by combining the angular speed and direction from the helm. From each node the connection status, battery voltage, and battery charge percentage are displayed.
 
 # Power Considerations
-The two peripheral XIAOs are the power-constrained nodes in this system, mounted on the ship's helm and powered by small rechargeable lithium-ion batteries. Between transmissions, each peripheral enters a low-power sleep state, waking only to read sensors and transmit a packet. The sleep interval will be tuned during development to balance responsiveness for museum visitors with battery longevity. The central node is powered via USB from the museum mini-PC and therefore remains in an active scanning and connected state continuously.
+The two peripheral XIAOs are the power-constrained nodes in this system, mounted on the ship's helm and powered by small rechargeable lithium-ion batteries. The central node is powered via USB from the museum mini-PC and remains active continuously.
 
-Additionally, a pulse sync signal is sent from the central node to the sensor nodes to ensure the transmission is performed synchronously.
+Each peripheral's power consumption is governed by its connection state. When no central connection is present, the IMU is suspended via Zephyr's device runtime PM API, putting the sensor hardware into a low-power state. The CPU remains in Zephyr's tickless idle between events, waking only to handle BLE advertising intervals. Once a connection is established, the IMU is resumed and runs continuously at 416 Hz, with the CPU returning to tickless idle between incoming sync pulses from the central. Transmission rate is determined entirely by how frequently the central sends sync pulses — the peripheral is purely event-driven and does not run on a local timer.
+
+The primary power trade-off is therefore the central's sync pulse rate. A higher rate improves the temporal resolution of the sensor data and the perceived responsiveness of the installation, but increases the radio duty cycle on all three nodes and reduces peripheral battery life. This rate will be tuned empirically during testing to find an acceptable balance for the expected museum session lengths.
 
 # Trade-offs & Future Tuning
 The primary trade-off in this design is between the peripheral sleep interval and the perceived responsiveness of the installation — a longer interval conserves power but may introduce noticeable lag when a visitor turns the wheel. This balance will be determined empirically during testing.

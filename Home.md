@@ -48,8 +48,7 @@ Eden took on the role of sensor integration and fusion, allowing for visitor int
 ### Flow Charts
 | Mobile | Base | PC |
 | -------- | -------- | -------- |
-| <img alt="Mobile FC" src="https://github.com/user-attachments/assets/be550e2f-9f03-4a22-aaf9-d73e663828c3" /> | <img alt="Base FC" src="https://github.com/user-attachments/assets/44e145c4-3980-4aaa-8cdf-d7624bf7b544" /> | <img alt="PC FC" src="https://github.com/user-attachments/assets/72fc6374-28d8-49d4-95ea-567690bc9b7c" />  |
-
+| <img alt="Mobile FC" src="https://github.com/user-attachments/assets/aa20922e-da78-43fb-890c-24752ec41262" /> | <img alt="Base FC" src="https://github.com/user-attachments/assets/b0551098-963b-4723-9e01-7f144cd4a341" /> | <img alt="PC FC" src="https://github.com/user-attachments/assets/d11cc64d-b087-47d2-93e8-8b6a3510c21e" /> |
 
 # History
 * Removed reed switches and magnet (2x Miniature Glass Reed Switch (SM1002), 1x N42 Neodymium Magnet (5mmx1.5mm)).

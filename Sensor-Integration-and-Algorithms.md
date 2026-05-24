@@ -28,8 +28,6 @@ State vector, process noise Q and measurement noise R matrices were determined d
 
 # Integration with Unity
 
-The central node delivers the fused helm state to the museum mini-PC as a JSON packet over USB serial at 10 Hz. Each packet contains the current helm angular position, angular velocity, and a timestamp.
-
-A separate JSON packet format is used for battery status notifications from the peripheral nodes, allowing museum staff to monitor node battery levels through the web dashboard without interrupting the primary data stream.
+The central node delivers the fused helm state to the museum mini-PC as a JSON packet over USB serial at 10 Hz. Each packet contains the current helm angular position, angular velocity, battery status, node connection status, and a timestamp. This allows museum staff to monitor the system through the web dashboard without interrupting the primary data stream.
 
 As previously stated, control of the Unity project was accomplished by setting the base/central node as a USB HID class device - this means that the base can act essentially as a keyboard/gamepad, mimicking arrow keys to move in the virtual environment. Moreover, it is possible to consider rotation sequences on the helm to act similarly to "cheat codes", as an optional extension - e.g. moving the wheel clockwise-anticlockwise-clockwise in rapid succession could trigger an "easter egg". This may be implemented as an extension at a future date.

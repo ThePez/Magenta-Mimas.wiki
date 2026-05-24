@@ -2,7 +2,7 @@
 
 Each peripheral/mobile node is a Seeed Studio XIAO nRF52840 Sense microcontroller equipped with an onboard **LSM6DS3TR IMU**, providing **three-axis accelerometer** and **three-axis gyroscope measurements**. Due to the nature of the ship helm, both the accelerometer output and the gyroscope output are considered. Together, these two forms of sensing provide complementary information about helm motion and user input. The three-axis accelerometer captures continuous rotational dynamics (angular velocity and acceleration), whilst the three-axis gyroscope captures the direction of rotation. 
 
-The accelerometer outputs are used to derive the rotational speed of the helm through the centripetal acceleration experienced. The gyroscope outputs are used to derive the direction of rotation of the helm through the centripetal acceleration experienced. The output of both sensors is measured in _SI_ units -- meters per second squared. 
+The accelerometer outputs are used to derive the rotational speed of the helm through the centripetal acceleration experienced. The gyroscope outputs are used to derive the direction of rotation of the helm through the centripetal acceleration experienced. The output of both sensors is measured in _SI_ units -- meters per second squared and radians per second.
 
 Additionally, the XIAO comes equipped with a built-in battery charging circuit and in-built battery voltage measurement circuit. These can be used to monitor the current state of the mobile nodes (in case one of the nodes needs charging/maintenance), and the data is sent off to the base node for processing. In this case, the measurement units are volts, as processing to find the actual charge percentage is done on the base node.
 

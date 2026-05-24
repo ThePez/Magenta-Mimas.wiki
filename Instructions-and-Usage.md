@@ -1,5 +1,6 @@
 ## Installation
-To install the firmware onto the nodes, clone this git repository. Ensure that `west` and `just` are installed and that a Zephyr environment is available on your PATH. To flash the `base` node, run `just build base 0` then flash with `just flash base`. To set up the helm nodes, run `just build helm 0` and `just build helm 1` - the `0` and `1` refer to the node IDs - make sure to `just flash helm` for each node.
+To install the firmware onto the nodes, clone this git repository. Ensure that `west` and `just` are installed and that a Zephyr environment is available on your PATH. To flash the `base` node, run `just build base 0` then flash with `just flash base`. To set up the helm nodes, run `just build helm 0` and `just build helm 1` - the `0` and `1` refer to the node IDs - make sure to `just flash helm` for each node. 
+>Use must flash between each build, otherwise the current will override the previous
 
 For the Python GUI, run `pip install -r requirements.txt` in the `pc` folder.
 

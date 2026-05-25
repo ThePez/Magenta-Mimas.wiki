@@ -1,12 +1,12 @@
-# Sensor Hardware
+## Sensor Hardware
 
 Each peripheral/mobile node is a Seeed Studio XIAO nRF52840 Sense microcontroller equipped with an onboard **LSM6DS3TR IMU**, providing **three-axis accelerometer** and **three-axis gyroscope measurements**. Due to the nature of the ship helm, both the accelerometer output and the gyroscope output are considered. Together, these two forms of sensing provide complementary information about helm motion and user input. The three-axis accelerometer captures continuous rotational dynamics (angular velocity and acceleration), whilst the three-axis gyroscope captures the direction of rotation. 
 
-The accelerometer outputs are used to derive the rotational speed of the helm through the centripetal acceleration experienced. The gyroscope outputs are used to derive the direction of rotation of the helm through the centripetal acceleration experienced. The output of both sensors is measured in _SI_ units -- meters per second squared and radians per second.
+The accelerometer outputs are used to derive the rotational speed of the helm through the centripetal acceleration experienced. The gyroscope outputs are used to derive the direction of rotation of the helm through the centripetal acceleration experienced. The output of both sensors is measured in SI units -- meters per second squared and radians per second.
 
 Additionally, the XIAO comes equipped with a built-in battery charging circuit and in-built battery voltage measurement circuit. These can be used to monitor the current state of the mobile nodes (in case one of the nodes needs charging/maintenance), and the data is sent off to the base node for processing. In this case, the measurement units are volts, as processing to find the actual charge percentage is done on the base node.
 
-# Data Pipeline
+## Data Pipeline
 
 The end-to-end data flow begins at the two peripheral/mobile nodes, each of which wakes from sleep and samples the IMU at 400Hz. Alongside the battery voltage measurements (which are sampled less frequently), the peripheral node constructs a fixed-length BLE packet, and transmits it to the central node via the Nordic UART Service (NUS). 
 
@@ -14,7 +14,7 @@ The full details of the wireless link, packet format, and connection management 
 
 To ensure responsivity to a visitor turning the helm, the Unity application requires updates at a sufficient rate. A target output rate of **10 Hz** (one HID output every **100 ms**) has been selected as a balance between responsiveness and the power budget of the peripheral nodes. This rate will be validated by testing with the physical installation.
 
-# Sensor Fusion
+## Sensor Fusion
 
 Sensor fusion is required for two reasons. First, the two peripheral nodes operate independently and transmit asynchronously, so their data streams must be temporally aligned before any joint processing. Second, raw IMU data is inherently noisy, and direct use of accelerometer readings to derive helm position would produce an unstable and jittery visitor experience.
 
@@ -26,7 +26,7 @@ An Unscented Kalman filter is then applied to the IMU data to produce smooth, lo
 
 State vector, process noise Q and measurement noise R matrices were determined during testing.
 
-# Integration with Unity
+## Integration with Unity
 
 The central node delivers the fused helm state to the museum mini-PC as a JSON packet over USB serial at 10 Hz. Each packet contains the current helm angular position, angular velocity, battery status, node connection status, and a timestamp. This allows museum staff to monitor the system through the web dashboard without interrupting the primary data stream.
 

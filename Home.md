@@ -1,4 +1,4 @@
-# Project Description
+## Project Description
 Welcome to the Magenta - Mimas Wiki! (Queensland Maritime Museum: Interactive Historical Storytelling Experience)
 
 The Queensland Maritime Museum currently exhibits the stories of four sailors traditionally (i.e. a display of belongings, informational boards, etc.) This has great educational value, but is missing in interactive appeal to teenagers and younger audiences. Hence, the Museum has proposed a project, repurposing a ship's helm as a control, to produce an interactive exhibit with videographic contents. The helm can be used to "control" a ship, allowing for visitors to sail towards these stories and other informational content. By combining physical input with a responsive digital environment, the installation transforms passive viewing into an exploratory experience, making the stories more immersive, engaging, and memorable.
@@ -7,13 +7,13 @@ Technically, the installation uses two mobile nodes (Seeed Studio XIAO nRF52840 
 
 A possible extension to further deepen visitor immersion is the addition of dynamic audio-visual feedback driven by helm input. For example, aggressive or rapid turns could trigger creaking sound effects and intensified wave animations on screen, while gentle steering produces calmer seas and ambient ocean sounds. This would create a more reactive and physically engaging experience, reinforcing the sensation of actually sailing a ship. Currently the virtual ship's speed depends on the speed of the turning wheel.
 
-# Equipment Used
+## Equipment Used
 * 3x Seeed Studio Xiao BLE (nRF52840) Sense - 2x for Mobile, 1x for Base
 * 2x 2-pin JST-PH jumper for 2x 1100mAh Li-Po battery (For mobile nodes)
 * Wooden wheel for testing
 * All other equipment provided by Queensland Maritime Museum, including the mini-PC and projector
 
-# Team Members and Roles
+## Team Members and Roles
 ### Jack Cairns - Networking and PC Communication
 Jack is responsible for the wireless networking architecture of the installation, including the design and implementation of the BLE network connecting the two peripheral XIAO nodes to the central XIAO node. This encompasses connection management, MAC-based filtering and whitelisting, packet protocol design, synchronisation between nodes and ensuring reliable multi-connection operation under the Zephyr RTOS. Jack is also responsible for the interface between the central node and the museum's mini-PC, which will either operate as a wired serial connection using a JSON communication protocol, or as a USB HID device emitting keyboard input, depending on the requirements of the museum's existing Unity application. Integration with this application remains pending receipt of its source code.
 
@@ -23,7 +23,7 @@ Muhammed is responsible for the full-system integration and building the Unity i
 ### Eden Mehr - Sensor integration and filtering
 Eden took on the role of sensor integration and fusion, allowing for visitor interact with the installation. Specifically, accelerometers and gyroscope will be used to calculate the speed of rotation and direction of rotation. Simply put, two accelerometers will be used in opposing directions to find the force and hence speed of rotation, and the gyroscope will be similarly configured to find the direction of rotation. These values are sent through BLE, where Eden will implement an Unscented Kalman filter on the accelerometer outputs, allowing for smooth interactivity. The gyroscope outputs are averaged to find the overall direction of rotation of the helm. All of these are then sent to the integration subsystem where Muhammed will display them on a web dashboard, for usage statistics.
 
-# Deliverables and Key Performance Indicator
+## Deliverables and Key Performance Indicator
 1. Per the power management plan, mobile nodes with a fully charged battery should be able to remain powered with use for at least 10 hours (or 100mA average current), or more than a full business day.
 2. As per the Museum's request to help increase public engagement with the exhibit, a month after installation in the Museum, 30 distinct users should interact with the experience, per business day.
 3. In order to keep the costs of building and maintaining the system, the overall set-up (excluding the Mini PC + projector) should be limited to a budget of $150 AUD (exluding GST).
@@ -33,13 +33,13 @@ Eden took on the role of sensor integration and fusion, allowing for visitor int
 7. Increasing the helm's speed beyond a set threshold should cause the virtual ship to steer faster, and stop when the wheel is stationary. 
 8. A simple GUI should be able to adjust the sensor sampling time and force a time synchronisation between the devices at the user's desire.
 
-# Project Management - Timeline
+## Project Management - Timeline
 ![Gantt Chart](https://github.com/user-attachments/assets/daff140a-9664-4ce1-8e3a-b786577e7005)
 
-# DIKW Pyramid Abstraction
+## DIKW Pyramid Abstraction
 <img alt="DIKW" src="https://github.com/user-attachments/assets/bc65cdd4-b980-4751-bf0e-4392c868ab43" />
 
-# System Overview - Diagrams
+## System Overview - Diagrams
 
 ### Block Diagram
 <img alt="Illustration" src="https://github.com/user-attachments/assets/69985320-d1c2-44ff-b8e3-a51ddd4062c6" />
@@ -50,7 +50,7 @@ Eden took on the role of sensor integration and fusion, allowing for visitor int
 | -------- | -------- | -------- |
 | <img alt="Mobile FC" src="https://github.com/user-attachments/assets/aa20922e-da78-43fb-890c-24752ec41262" /> | <img alt="Base FC" src="https://github.com/user-attachments/assets/b0551098-963b-4723-9e01-7f144cd4a341" /> | <img alt="PC FC" src="https://github.com/user-attachments/assets/d11cc64d-b087-47d2-93e8-8b6a3510c21e" /> |
 
-# History
+## History
 * Removed reed switches and magnet (2x Miniature Glass Reed Switch (SM1002), 1x N42 Neodymium Magnet (5mmx1.5mm)).
 * Added GUI.
 * Updated flow-charts to match new execution flow, and block diagrams to meet any changes in the solution.

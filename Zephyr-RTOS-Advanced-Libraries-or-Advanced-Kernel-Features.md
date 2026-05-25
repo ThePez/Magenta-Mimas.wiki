@@ -1,27 +1,27 @@
-# Red-Black Tree (`rbtree`)
+## Red-Black Tree (`rbtree`)
 Zephyr's built-in red-black tree (`zephyr/sys/rb.h`) is used on the nodes to store and manage BLE node networking metadata. Each entry in the tree holds the node identifier, static MAC address, latest received sensor readings, and any other relevant info required. The tree is keyed by node identifier, allowing O(log n) lookup when associating incoming NUS packets with their corresponding node state. Access to the tree is protected by a Zephyr Mutex (`zephyr/kernel.h`).
 
-# Synchronisation and Protection
+## Synchronisation and Protection
 Zephyr mutexes (`k_mutex`) are used to protect shared data structures accessed from multiple execution contexts. In particular, the red-black tree storing node metadata is guarded by a mutex to prevent concurrent access between the BLE notification callbacks, which write incoming sensor data, and the sensor fusion thread, which reads it. Zephyr message queues (`k_msgq`) are used to pass data between the BLE callback context and the UART and sensor fusion threads, avoiding the need for shared memory in those paths and providing implicit synchronisation through the queue API. Additional synchronisation primitives such as semaphores (`k_sem`) or condition variables may be introduced as the firmware design is refined during implementation.
 
-# JSON Descriptor API (`data/json.h`)
+## JSON Descriptor API (`data/json.h`)
 Zephyr's native JSON encoding and decoding library (`data/json.h`) is used to serialise outbound data packets transmitted from the central node to the museum mini-PC over USB serial. JSON descriptor macros (`JSON_OBJ_DESCR_PRIM`, `JSON_OBJ_DESCR_ARRAY`) are used to define the structure of two packet types: a fused sensor data packet containing helm position, helm velocity, and a timestamp; and a battery status packet containing the node identifier and battery voltage in millivolts. Using the Zephyr JSON API rather than manual string formatting ensures correct serialisation, avoids buffer overflows, and produces output that is easily parsed by the GUI application and readable by museum personnel during debugging.
 
-# IRQ-Driven UART with Ring Buffers
+## IRQ-Driven UART with Ring Buffers
 The central node's USB serial interface is implemented using Zephyr's IRQ-driven UART API (`drivers/uart.h`) with a transmit ring buffer (`sys/ring_buffer.h`) and a receive message queue (`k_msgq`). This decouples the BLE notification callbacks and sensor fusion thread from the serial transmission path, ensuring that neither is blocked waiting on UART hardware. Outbound JSON packets are written into the TX ring buffer and drained asynchronously by the UART ISR, while inbound command bytes are queued for processing by a dedicated UART thread.
 
-# Kernel Threads and Work Queue
+## Kernel Threads and Work Queue
 The central node firmware is structured around multiple Zephyr kernel threads (`K_THREAD_DEFINE`). A dedicated sensor fusion thread consumes incoming BLE notification data and runs the Kalman filter on a fixed interval, while a separate UART thread handles serial I/O. Thread priorities are assigned such that the BLE stack callbacks are not starved. On the peripheral nodes, connection lifecycle events such as disconnect and idle timeout are handled using Zephyr's delayable work queue (`k_work_schedule`), allowing the peripheral to restart advertising asynchronously without blocking the BLE callback context.
 
-# Zephyr USB HID (`usb/class/hid.h`)
+## Zephyr USB HID (`usb/class/hid.h`)
 The central node communicates with the Unity Interface by sending keyboard strokes to control the steering of the virtual ship depending on the speed and direction of the helm's rotation. A thread registers and initialises the device as a keyboard, and then translates the sensor data into keyboard strokes. The keyboard strokes are then transmitted by sending  key-down report, waiting for host debounce, and then sending a key-up report. Additionally, the USB device is enabled with two functions, it is enabled as a USBD CDC ACM class, and as HID. 
 
-# Power Management (`pm/device_runtime.h`)
+## Power Management (`pm/device_runtime.h`)
 Zephyr's device runtime power management API (`zephyr/pm/device_runtime.h`) is used on the peripheral nodes to gate power to the LSM6DSL IMU based on BLE connection state. Runtime PM is enabled with `CONFIG_PM_DEVICE=y` and `CONFIG_PM_DEVICE_RUNTIME=y`. During initialisation, pm_device_runtime_enable() is called on the LSM6DSL device handle to register it with the runtime PM subsystem. An atomic_t flag records whether runtime PM was successfully enabled, guarding all subsequent calls so they are skipped safely if the hardware does not support it.
 
 The IMU is then managed in two lifecycle functions. resume_imu() calls pm_device_runtime_get() to bring the device out of its low-power state before writing sampling-frequency and full-scale-range attributes and arming the data-ready trigger. Conversely, susspend_imu() calls pm_device_runtime_put() to release the runtime PM reference and allow the driver to transition the hardware back into suspend. These are called directly from the BLE connection callbacks: resume_imu() is invoked on connection and susspend_imu() on disconnection. This means the IMU only consumes power when a central is actively connected, which is the intended duty cycle for a battery-powered helm node. The pm_device_runtime_get / put calls are reference-counted by Zephyr, so they compose safely if called from multiple contexts.
 
-# Software Watchdog Recovery (`sys/reboot.h`, `k_work_delayable`)
+## Software Watchdog Recovery (`sys/reboot.h`, `k_work_delayable`)
 Two tiers of software watchdog logic are used across both nodes to ensure the firmware self-recovers from lost connections or failed initialisation without requiring a dedicated hardware watchdog peripheral.
 
 Tier 1 — Connection liveness (peripheral only): Zephyr's delayable work queue (`k_work_init_delayable`, `k_work_reschedule`) is used as an application-layer keep-alive timer. A work item is armed with a short deadline each time a NUS packet is received from the base station. If the deadline expires without a new packet arriving, the work callback fires and forcibly drops the BLE connection. This triggers the normal disconnection path, which suspends the IMU and submits a separate work item to restart advertising — recovering the peripheral to a connectable state without any thread blocking or polling.

@@ -11,4 +11,10 @@ To steer the virtual ship, turn the wheel. The faster the wheel turns, the faste
 
 To synchronise time across all devices, run the GUI and press ‘Sync Timestamps’. To update the sampling time of the wheel’s movement, run the GUI, select the desired time (in milliseconds) from the drop-down menu, and press ‘Update Sampling Time’. 
 
-For system information open the Web Dashboard and select the desired auto-refresh time. This will show all available and relevant system information.  
+For system information open the Web Dashboard and select the desired auto-refresh time. This will show all available and relevant system information. 
+
+## Photos
+<img width="278" height="594" alt="helm cropped" src="https://github.com/user-attachments/assets/142b4467-25d9-43fa-8533-4d48b4323ae7" />
+<img width="845" height="357" alt="gui" src="https://github.com/user-attachments/assets/33949361-1ee5-4c63-be01-562e9bed6603" />
+<img width="2560" height="1440" alt="unity" src="https://github.com/user-attachments/assets/0bdbb389-0b55-4938-b790-82ecf2e8a84d" />
+<img width="1266" height="655" alt="web dashboard" src="https://github.com/user-attachments/assets/2ccf3e85-109f-4f59-8408-716d8cac5289" />

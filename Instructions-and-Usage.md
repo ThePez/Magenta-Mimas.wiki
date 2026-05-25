@@ -15,10 +15,17 @@ For system information open the Web Dashboard and select the desired auto-refres
 
 ## Photos
 <img width="278" height="594" alt="helm cropped" src="https://github.com/user-attachments/assets/142b4467-25d9-43fa-8533-4d48b4323ae7" />
-> Prototype of the ship's helm
+
+>Prototype of the ship's helm
+
 <img width="845" height="357" alt="gui" src="https://github.com/user-attachments/assets/33949361-1ee5-4c63-be01-562e9bed6603" />
-> Example of GUI
-<img width="1440" height="2560" alt="unity" src="https://github.com/user-attachments/assets/0bdbb389-0b55-4938-b790-82ecf2e8a84d" />
-> Example of Unity Interface
+
+>Example of GUI
+
+<img width="2560" height="720" alt="unity" src="https://github.com/user-attachments/assets/0bdbb389-0b55-4938-b790-82ecf2e8a84d" />
+
+>Example of Unity Interface
+
 <img width="1266" height="655" alt="web dashboard" src="https://github.com/user-attachments/assets/2ccf3e85-109f-4f59-8408-716d8cac5289" />
-> Example of Web Dashboard
+
+>Example of Web Dashboard
